@@ -35,4 +35,17 @@ public class BoardListItemResponseDto{
         this.writerProfileImage = boardListViewEntity.getWriterProfileImage();
         this.imageCount = imageCount;//썸네일에 이미지 몇개더 있는지 알려주는 기능
     }
+
+    public BoardListItemResponseDto(int boardNumber, String title, String content, String boardTitleImage, int favoriteCount, int commentCount, int viewCount, String writeDatetime, String writerEmail, String writerNickname, String writerProfileImage) {
+        this.boardNumber = boardNumber;
+        this.title = title;
+        this.boardTitleImage = boardTitleImage;
+        this.favoriteCount = favoriteCount;
+        this.commentCount = commentCount;
+        this.viewCount = viewCount;
+        this.writeDatetime = writeDatetime;
+        this.writerNickname = writerNickname;
+        this.writerProfileImage = writerProfileImage;
+        this.imageCount = 0; // 기본값 또는 필요에 따라 다른 값으로 설정
+    }
 }

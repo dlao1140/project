@@ -488,4 +488,39 @@ public class BoardServiceImplement implements BoardService{
 
         return DeleteCommentResponseDto.success(); // 성공 응답
     }
+
+    @Override
+    public ResponseEntity<? super GetBoardListByPlaceResponseDto> getBoardListByPlace(String placeName) {
+        List<BoardListItemResponseDto> boardListItemResponseDtos = new ArrayList<>();
+        try {
+            List<BoardEntity> boardEntities = boardRepository.findByContentContaining(placeName);
+
+            for (BoardEntity boardEntity : boardEntities) {
+                int boardNumber = boardEntity.getBoardNumber();
+                UserEntity userEntity = userRepository.findByEmail(boardEntity.getWriterEmail());
+                ImageEntity titleImageEntity = imageRepository.findFirstByBoardNumberOrderBySequenceAsc(boardNumber);
+                String titleImage = titleImageEntity != null ? titleImageEntity.getImage() : null;
+
+                BoardListItemResponseDto boardListItemResponseDto = new BoardListItemResponseDto(
+                    boardEntity.getBoardNumber(),
+                    boardEntity.getTitle(),
+                    boardEntity.getContent(),
+                    titleImage,
+                    boardEntity.getFavoriteCount(),
+                    boardEntity.getCommentCount(),
+                    boardEntity.getViewCount(),
+                    boardEntity.getWriteDatetime().toString(),
+                    boardEntity.getWriterEmail(),
+                    userEntity.getNickname(),
+                    userEntity.getProfileImage()
+                );
+                boardListItemResponseDtos.add(boardListItemResponseDto);
+            }
+
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            return ResponseDto.databaseError();
+        }
+        return GetBoardListByPlaceResponseDto.success(boardListItemResponseDtos);
+    }
 }

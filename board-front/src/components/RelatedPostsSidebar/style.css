@@ -1,0 +1,61 @@
+.related-posts-sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    background-color: white;
+    border-left: 1px solid #ccc;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+}
+
+.related-posts-sidebar-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.related-posts-sidebar-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.related-posts-sidebar-content {
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.related-posts-sidebar-content p {
+    font-size: 14px;
+    color: #555;
+}
+
+.related-posts-sidebar-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.related-posts-sidebar-content li {
+    padding: 10px 5px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.related-posts-sidebar-content li:hover {
+    background-color: #f7f7f7;
+}

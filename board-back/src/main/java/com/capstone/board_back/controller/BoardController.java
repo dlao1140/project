@@ -79,6 +79,14 @@ public class BoardController {
         return response;
     }
 
+    @GetMapping("/by-place")
+    public ResponseEntity<? super GetBoardListByPlaceResponseDto> getBoardListByPlace(
+            @RequestParam("placeName") String placeName
+    ) {
+        ResponseEntity<? super GetBoardListByPlaceResponseDto> response = boardService.getBoardListByPlace(placeName);
+        return response;
+    }
+
 
     @PostMapping("")
     public ResponseEntity<? super PostBoardResponseDto> postBoard(

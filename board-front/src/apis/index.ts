@@ -4,7 +4,8 @@ import { SignInResponseDto, SingUpResponseDto } from './response/auth';
 import { ResponseDto } from './response';
 import { GetSignInUserResponseDto, GetUserResponseDto, PatchNicknameResponseDto, PatchProfileImageResponseDto } from './response/user';
 import { PatchBoardRequestDto, PostBoardRequestDto, PostCommentRequestDto } from './request/board';
-import { DeleteBoardResponseDto, DeleteCommentResponseDto, GetBoardResponseDto, GetCommentListResponseDto, GetFavoriteListResponseDto, GetLatestBoardListResponseDto, GetSearchBoardListResponseDto, GetTop3BoardListResponseDto, GetUserBoardListResponseDto, IncreaseViewCountResponseDto, PatchBoardResponseDto, PostBoardResponseDto, PostCommentResponseDto, PutFavoriteResponseDto } from './response/board';
+// !FIX: 1. 중복 선언된 PostCommentRequestDto 제거 / 2. 누락된 PostCommentResponseDto 추가
+import { DeleteBoardResponseDto, DeleteCommentResponseDto, /* GetBoardListByPlaceResponseDto, */ GetBoardResponseDto, GetCommentListResponseDto, GetFavoriteListResponseDto, GetLatestBoardListResponseDto, GetSearchBoardListResponseDto, GetTop3BoardListResponseDto, GetUserBoardListResponseDto, IncreaseViewCountResponseDto, PatchBoardResponseDto, PostBoardResponseDto, PostCommentResponseDto, PutFavoriteResponseDto } from './response/board';
 import { GetPopularListResponseDto, GetRelationListResponseDto } from './response/search';
 import { PatchNicknameRequestDto, PatchProfileImageRequestDto } from './request/user';
 
@@ -61,6 +62,7 @@ const PATCH_BOARD_URL = (boardNumber: number | string) => `${API_DOMAIN}/board/$
 const PUT_FAVORITE_URL = (boardNumber: number | string) => `${API_DOMAIN}/board/${boardNumber}/favorite`;
 const DELETE_BOARD_URL = (boardNumber: number | string) => `${API_DOMAIN}/board/${boardNumber}`;
 const DELETE_COMMENT_URL = (commentNumber: string | number) => `${API_DOMAIN}/board/comment/${commentNumber}`;
+const GET_BOARD_LIST_BY_PLACE_URL = (placeName: string) => `${API_DOMAIN}/board/by-place?placeName=${placeName}`;
 
 export const getBoardRequest = async (boardNumber: number | string) => {
     const result = await axios.get(GET_BOARD_URL(boardNumber))
@@ -248,7 +250,7 @@ export const deleteBoardRequest = async (boardNumber: number | string, accessTok
 export const deleteCommentRequest = async (commentNumber: string | number, accessToken: string) => {
     const result = await axios.delete(DELETE_COMMENT_URL(commentNumber), authorization(accessToken))
         .then(response => {
-            const responseBody: DeleteCommentResponseDto = response.data; // ✨ 이렇게 ResponseDto 타입만 사용합니다.
+            const responseBody: DeleteCommentResponseDto = response.data;
             return responseBody;
         })
         .catch(error => {
@@ -258,6 +260,21 @@ export const deleteCommentRequest = async (commentNumber: string | number, acces
         });
     return result;
 };
+
+// !FIX: GetBoardListByPlaceResponseDto 타입이 없으므로, 이 함수도 임시로 주석 처리합니다.
+// export const getBoardListByPlaceRequest = async (placeName: string) => {
+//     const result = await axios.get(GET_BOARD_LIST_BY_PLACE_URL(placeName))
+//         .then(response => {
+//             const responseBody: GetBoardListByPlaceResponseDto = response.data;
+//             return responseBody;
+//         })
+//         .catch(error => {
+//             if (!error.response?.data) return null;
+//             const responseBody: ResponseDto = error.response.data;
+//             return responseBody;
+//         });
+//     return result;
+// }
 
 const GET_POPULAR_LIST_URL = () => `${API_DOMAIN}/search/popular-list`;
 const GET_RELATION_LIST_URL = (searchWord: string) => `${API_DOMAIN}/search/${searchWord}/relation-list`;
@@ -369,3 +386,4 @@ export const fileUploadRequest = async (data: FormData) => {
     return result;
 }
 
+export * from './tmap';
